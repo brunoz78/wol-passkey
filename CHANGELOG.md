@@ -4,6 +4,18 @@ Alle nennenswerten Änderungen an diesem Projekt.
 Das Format orientiert sich an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 die Versionsnummern an [Semantic Versioning](https://semver.org/lang/de/).
 
+## [1.7.3] – 2026-12-04
+
+### Sicherheit
+- **Anmeldungen laufen auch auf dem Server ab.** Die 30 Minuten galten bisher
+  nur für das Cookie im Browser; eine abgefangene Sitzungs-ID blieb gültig,
+  solange sie benutzt wurde. Jetzt endet jede Anmeldung 30 Minuten nach dem
+  Login auch auf dem Server. Nach dem Update muss man sich einmal neu anmelden.
+- **Neuer CSRF-Token nach der Anmeldung.** Der Token aus der Zeit vor dem Login
+  galt bisher weiter.
+- Seiten mit Sitzung werden ausdrücklich nicht zwischengespeichert. Das war
+  schon PHPs Standard, hing aber an der `php.ini`.
+
 ## [1.7.2] – 2026-11-21
 
 ### Hinweis

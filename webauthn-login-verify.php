@@ -69,6 +69,11 @@ try {
     unset($_SESSION['webauthn_challenge']);
     $_SESSION['authenticated'] = true;
     session_regenerate_id(true);
+    $_SESSION['login_at'] = time();
+    // Neuer CSRF-Token für die angemeldete Sitzung: Ein Token aus der Zeit vor
+    // dem Login (den ein Angreifer bei untergeschobener Sitzung kennen könnte)
+    // soll danach nicht mehr gelten.
+    unset($_SESSION['csrf_token']);
     wol_log('login', ['method' => 'passkey', 'name' => (string)($cred['name'] ?? ''), 'ip' => wol_client_ip()]);
 
     echo json_encode(['success' => true, 'redirect' => 'index.php']);

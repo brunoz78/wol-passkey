@@ -22,7 +22,7 @@ if (session_status() === PHP_SESSION_NONE) {
     session_set_cookie_params([
         // Bewusst kurz: nach Ablauf muss der Passkey/das Passwort erneut
         // bestätigt werden, statt dauerhaft eingeloggt zu bleiben.
-        'lifetime' => 60 * 30, // 30 Minuten
+        'lifetime' => AUTH_SESSION_LIFETIME,
         'path' => '/',
         'domain' => '',
         // secure nur wenn via HTTPS aufgerufen - erlaubt lokales Testen über http.
@@ -33,7 +33,23 @@ if (session_status() === PHP_SESSION_NONE) {
         'httponly' => true,
         'samesite' => 'Lax',
     ]);
+    // Seiten mit Sitzung nicht zwischenspeichern (u.a. die Geräteliste und das
+    // Sicherungs-ZIP). Das ist zwar PHPs Standard, hängt aber an der php.ini.
+    session_cache_limiter('nocache');
     session_start();
+}
+
+/*
+  Anmeldung auch auf dem Server ablaufen lassen. Die Lebensdauer des Cookies
+  begrenzt nur den Browser: Eine abgefangene Sitzungs-ID bliebe sonst so lange
+  gültig, wie sie benutzt wird. Sitzungen ohne Zeitstempel (angemeldet vor
+  diesem Update) gelten als abgelaufen.
+*/
+if (!empty($_SESSION['authenticated'])) {
+    $loginAt = (int)($_SESSION['login_at'] ?? 0);
+    if ($loginAt === 0 || time() - $loginAt > AUTH_SESSION_LIFETIME) {
+        $_SESSION = [];
+    }
 }
 
 // Sprache bestimmen (muss vor jeder Ausgabe passieren, siehe auth/i18n.php).
