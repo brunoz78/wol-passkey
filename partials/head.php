@@ -111,6 +111,15 @@ $titleSuffix = isset($page_title) && $page_title !== '' ? ' – ' . $page_title 
             <label for="navToggle" class="nav-close" aria-label="<?php te('nav.close'); ?>"><svg><use href="#i-close"/></svg></label>
           </div>
           <?php foreach ($navItems as $href => $it): ?>
+            <?php if ($href === 'logout.php'): ?>
+              <?php /* Abmelden per POST mit CSRF-Token, damit fremde Seiten niemanden per Link abmelden können. */ ?>
+              <form method="post" action="logout.php" class="nav-form">
+                <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(csrf_token(), ENT_QUOTES); ?>" />
+                <button type="submit" class="nav-menu-btn">
+                  <svg><use href="#<?php echo $it[0]; ?>"/></svg><span><?php te($it[1]); ?></span>
+                </button>
+              </form>
+            <?php continue; endif; ?>
             <a href="<?php echo $href; ?>"<?php echo $href === $cur ? ' class="active" aria-current="page"' : ''; ?>>
               <svg><use href="#<?php echo $it[0]; ?>"/></svg><?php te($it[1]); ?>
             </a>

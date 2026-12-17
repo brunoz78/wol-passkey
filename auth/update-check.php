@@ -53,11 +53,14 @@ function wol_update_fetch_latest() {
     if (!is_string($tag) || $tag === '') {
         return null;
     }
+    // Den Link aus der Antwort nur übernehmen, wenn er wirklich auf GitHub
+    // zeigt - er landet als href im Update-Hinweis, ein "javascript:"-Link
+    // darf dort nie ankommen.
+    $fallback = 'https://github.com/' . WOL_UPDATE_REPO . '/releases/latest';
+    $url = $data['html_url'] ?? null;
     return [
         'version' => ltrim($tag, 'v'),
-        'url'     => is_string($data['html_url'] ?? null)
-            ? $data['html_url']
-            : 'https://github.com/' . WOL_UPDATE_REPO . '/releases/latest',
+        'url'     => is_string($url) && str_starts_with($url, 'https://github.com/') ? $url : $fallback,
     ];
 }
 

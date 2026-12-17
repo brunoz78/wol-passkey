@@ -4,6 +4,14 @@ Alle nennenswerten Änderungen an diesem Projekt.
 Das Format orientiert sich an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 die Versionsnummern an [Semantic Versioning](https://semver.org/lang/de/).
 
+## [1.7.4] – 2026-12-17
+
+### Sicherheit
+- **Abmelden nur noch über das Menü.** Bisher reichte ein einfacher Link auf
+  `logout.php`, um abzumelden; eine fremde Webseite konnte das unbemerkt
+  auslösen. Jetzt meldet nur der Menüpunkt ab (per Formular mit CSRF-Token).
+- Der Link im Update-Hinweis wird nur übernommen, wenn er auf GitHub zeigt.
+
 ## [1.7.3] – 2026-12-04
 
 ### Sicherheit
