@@ -4,6 +4,22 @@ Alle nennenswerten Änderungen an diesem Projekt.
 Das Format orientiert sich an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 die Versionsnummern an [Semantic Versioning](https://semver.org/lang/de/).
 
+## [1.7.5] – 2026-12-18
+
+### Hinweis
+- **PHP-Sicherheitsupdate vom 17.12.2026.** PHP 8.2.37, 8.3.38, 8.4.29,
+  8.5.14 und 8.6.1 beheben gut ein Dutzend Lücken, fünf davon als kritisch
+  eingestuft. An der Anwendung selbst ändert sich nichts.
+- **Proxmox:** `update` im Container holt PHP 8.4.29 und startet PHP-FPM neu.
+- **Andere Installationen** (NAS, eigener Webserver) müssen PHP über die
+  Paketverwaltung des Systems aktualisieren und den PHP-Dienst danach neu
+  starten.
+- Die kritischen Lücken treffen WOL nach unserer Einschätzung nicht direkt:
+  WOL nutzt weder MySQL noch Shell-Befehle oder `mail()`, läuft unter
+  PHP-FPM statt als Apache-Modul und ohne JIT. Mehrere kleinere Fehler
+  betreffen aber Sitzungen, PHP-FPM und abgebrochene Anfragen allgemein.
+  Das Update wird deshalb empfohlen.
+
 ## [1.7.4] – 2026-12-17
 
 ### Sicherheit
