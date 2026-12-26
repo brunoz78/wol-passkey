@@ -149,6 +149,14 @@ informativ – es wird nichts automatisch heruntergeladen oder installiert). Ein
 Klick auf den Hinweis führt zur
 [Releases-Seite](https://github.com/brunoz78/wol-passkey/releases/latest).
 
+Ebenso fragt sie einmal täglich bei php.net nach und warnt, wenn für die
+laufende PHP-Version ein Sicherheitsupdate erschienen ist oder der Zweig nicht
+mehr gepflegt wird (übermittelt wird nur der Zweig, z. B. `8.4`). PHP selbst
+aktualisierst du auf Proxmox mit `update` im Container, sonst über die
+Paketverwaltung, das NAS oder den Hoster – danach den PHP-Dienst neu starten.
+Manche Systeme (z. B. Debian und Ubuntu) schliessen Lücken, ohne die
+Versionsnummer zu ändern; dort lässt sich der Hinweis ausblenden.
+
 So aktualisierst du von Hand:
 
 1. Das neue Installations-ZIP von der Releases-Seite herunterladen und entpacken

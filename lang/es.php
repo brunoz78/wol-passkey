@@ -22,6 +22,13 @@ return [
     // ---------- Aviso de actualización ----------
     'update.available' => 'Actualización disponible: versión %s',
 
+    // ---------- Aviso de PHP obsoleto ----------
+    'php.outdated'     => 'Actualización de seguridad de PHP: se usa la %s, la actual es la %s.',
+    'php.end'          => 'PHP %s ya no recibe actualizaciones de seguridad.',
+    'php.howto'        => 'En Proxmox, ejecuta «update» en el contenedor. En otro caso, actualiza PHP con el gestor de paquetes, el NAS o el proveedor de hosting y reinicia después el servicio PHP.',
+    'php.backport'     => 'Algunos sistemas (como Debian y Ubuntu) corrigen fallos sin cambiar el número de versión. Si el tuyo está al día, puedes ocultar este aviso.',
+    'php.hide'         => 'Ocultar',
+
     'theme.aria'      => 'Elegir un tema',
     'theme.light'     => 'Tema claro',
     'theme.dark'      => 'Tema oscuro',

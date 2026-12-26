@@ -45,6 +45,7 @@ $excludes = [
     'auth/data.php',              // zur Laufzeit erzeugte Nutzerdaten
     'auth/devices-data.php',      // zur Laufzeit erzeugte Geräteliste
     'auth/update-check-data.php', // Cache des Update-Hinweises
+    'auth/php-check-data.php',    // Cache des PHP-Hinweises
     'auth/log-data.php',          // Verlauf
     'auth/status-data.php',       // Online-/Offline-Stand der Geräte
 ];

@@ -10,7 +10,9 @@ class FakePasskey {
     public function __construct() {
         $conf = SANDBOX . '/openssl.cnf'; // unter Windows fehlt sonst oft die Vorgabedatei
         file_put_contents($conf, "[req]\ndistinguished_name = dn\n[dn]\n");
-        $this->key = openssl_pkey_new(['config' => $conf, 'private_key_type' => OPENSSL_KEYTYPE_EC, 'curve_name' => 'prime256v1']);
+        $this->key = openssl_pkey_new(['config' => $conf, 'private_key_type' => OPENSSL_KEYTYPE_EC,
+            'private_key_bits' => 2048, // für EC bedeutungslos, PHP < 8.4 verlangt die Angabe trotzdem
+            'curve_name' => 'prime256v1']);
         check($this->key !== false, 'Schlüssel lässt sich nicht erzeugen: ' . openssl_error_string());
         $this->id = random_bytes(16);
     }

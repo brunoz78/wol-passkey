@@ -42,13 +42,13 @@ test('Reihenfolge ändern, unvollständige Liste wird abgelehnt', function () {
     same(['B', 'A'], array_keys(read_data('devices-data')), 'Gerät verloren');
 });
 
-known_bug('Gerät mit reinem Zahlennamen lässt sich ändern', function () {
+test('Gerät mit reinem Zahlennamen lässt sich ändern', function () {
     write_data('devices-data', ['A' => device(), '123' => device()]);
     logged_in_browser()->post('devices.php', ['action' => 'update', 'device_name' => '123', 'new_name' => 'PC', 'device_mac' => TEST_MAC, 'device_ip' => '']);
     same(['A', 'PC'], array_keys(read_data('devices-data')), 'Umbenennen wirkt nicht');
 });
 
-known_bug('Gerät mit reinem Zahlennamen lässt sich verschieben', function () {
+test('Gerät mit reinem Zahlennamen lässt sich verschieben', function () {
     write_data('devices-data', ['A' => device(), '123' => device()]);
     logged_in_browser()->post('devices.php', ['action' => 'reorder', 'order' => ['123', 'A']]);
     same([123, 'A'], array_keys(read_data('devices-data')), 'Verschieben wirkt nicht');

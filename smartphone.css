@@ -544,6 +544,19 @@ select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 .update-hint a svg { width: 14px; height: 14px; }
 .update-hint a:hover { text-decoration: underline; }
 
+/* Hinweis auf veraltetes PHP: eine Zeile, Einzelheiten zum Aufklappen */
+.php-hint {
+  background: var(--msg-err-bg); color: var(--msg-err-text); border: 1px solid var(--msg-err-border);
+  border-radius: 14px; padding: 11px 15px; margin: 10px 0 12px; font-size: 13px;
+}
+.php-hint summary { font-weight: 600; cursor: pointer; }
+.php-hint p { margin: 10px 0 0; line-height: 1.45; }
+.php-hint button {
+  margin-top: 12px; padding: 7px 14px; border-radius: 999px; border: 1px solid currentColor;
+  background: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer;
+}
+.nav-php { margin: 0; padding: 4px 14px 14px 45px; font-size: 12px; color: var(--muted); }
+
 /* ---------- Meldungen ---------- */
 .msg, .messageOK, .messageNOK {
   border-radius: 14px; padding: 13px 15px; font-size: 14px; font-weight: 600; text-align: center; margin: 6px 0;

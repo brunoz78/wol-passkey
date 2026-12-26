@@ -145,6 +145,14 @@ informational – nothing is downloaded or installed automatically). Clicking
 the notice opens the
 [releases page](https://github.com/brunoz78/wol-passkey/releases/latest).
 
+It also asks php.net once a day and warns you when a security update has been
+released for the PHP version in use, or when that branch is no longer
+maintained (only the branch, e.g. `8.4`, is transmitted). To update PHP itself,
+run `update` in the container on Proxmox; otherwise use your package manager,
+NAS or hosting provider, then restart the PHP service. Some systems (such as
+Debian and Ubuntu) fix vulnerabilities without changing the version number;
+you can hide the notice there.
+
 To update manually:
 
 1. Download the new installation ZIP from the releases page and extract it

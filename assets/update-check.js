@@ -29,6 +29,8 @@
         .then(function (data) {
           if (!data.ok) {
             zeigen(i18n.update_check_failed || defaultText);
+          } else if (data.php && !document.querySelector('.php-hint')) {
+            window.location.reload();
           } else if (data.available) {
             zeigen((i18n.update_available || '{v}').replace('{v}', data.latest));
           } else {

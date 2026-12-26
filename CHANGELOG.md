@@ -4,6 +4,21 @@ Alle nennenswerten Änderungen an diesem Projekt.
 Das Format orientiert sich an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 die Versionsnummern an [Semantic Versioning](https://semver.org/lang/de/).
 
+## [Unveröffentlicht]
+
+### Neu
+- **Hinweis auf veraltetes PHP.** Die App fragt einmal täglich bei php.net
+  nach und meldet, wenn für die laufende PHP-Version ein Sicherheitsupdate
+  erschienen ist oder der Zweig nicht mehr gepflegt wird. Dafür braucht es
+  keine neue Version der App mehr. Der Hinweis lässt sich ausblenden und
+  meldet sich beim nächsten Sicherheitsupdate wieder.
+- Die laufende PHP-Version steht unten im Menü.
+
+### Behoben
+- Geräte, deren Name nur aus Ziffern besteht (z. B. "123"), liessen sich
+  nicht bearbeiten und nicht verschieben. Beim Bearbeiten erschien trotzdem
+  eine Erfolgsmeldung.
+
 ## [1.7.5] – 2026-12-18
 
 ### Hinweis

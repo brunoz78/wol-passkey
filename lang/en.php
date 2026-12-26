@@ -22,6 +22,13 @@ return [
     // ---------- Update notice ----------
     'update.available' => 'Update available: version %s',
 
+    // ---------- Outdated PHP notice ----------
+    'php.outdated'     => 'PHP security update: running %s, current is %s.',
+    'php.end'          => 'PHP %s no longer receives security updates.',
+    'php.howto'        => 'On Proxmox, run “update” in the container. Otherwise update PHP through your package manager, NAS or hosting provider, then restart the PHP service.',
+    'php.backport'     => 'Some systems (such as Debian and Ubuntu) fix vulnerabilities without changing the version number. If yours is up to date, you can hide this notice.',
+    'php.hide'         => 'Hide',
+
     'theme.aria'      => 'Choose a theme',
     'theme.light'     => 'Light theme',
     'theme.dark'      => 'Dark theme',

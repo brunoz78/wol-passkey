@@ -15,9 +15,9 @@ test('Sprachdateien passen zusammen', function () {
     check($code === 0, $out);
 });
 
-test('Version steht zuoberst im Changelog', function () {
+test('Version ist die neueste im Changelog', function () {
     $version = app_eval('require "auth/config.php"; return WOL_VERSION;');
-    preg_match('/^## \[([^\]]+)\]/m', file_get_contents(APP . '/CHANGELOG.md'), $m);
+    preg_match('/^## \[(\d[^\]]*)\]/m', file_get_contents(APP . '/CHANGELOG.md'), $m);
     same($version, $m[1] ?? null, 'WOL_VERSION und CHANGELOG.md weichen ab');
 });
 

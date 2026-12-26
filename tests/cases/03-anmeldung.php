@@ -10,7 +10,7 @@ function change_session($pattern, $replacement) {
 
 test('geschützte Seiten verlangen eine Anmeldung', function () {
     foreach (['index.php', 'devices.php', 'schedule.php', 'log.php', 'backup.php', 'register-passkey.php',
-        'device-status.php', 'update-check.php'] as $page) {
+        'device-status.php', 'update-check.php', 'php-hint.php'] as $page) {
         foreach (['GET', 'POST'] as $method) {
             $r = (new Browser())->request($method, $page);
             same([302, 'login.php'], [$r->status, $r->header('Location')], "$method $page ist ungeschützt");

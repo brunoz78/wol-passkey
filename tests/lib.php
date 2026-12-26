@@ -164,6 +164,7 @@ function sandbox_reset() {
     write_data('devices-data', []);
     // Frischer Cache mit alter Version: keine Anfrage an GitHub, kein Hinweis.
     write_data('update-check-data', ['checked_at' => time(), 'version' => '0.0.1', 'url' => 'https://github.com/']);
+    write_data('php-check-data', ['checked_at' => time(), 'branch' => PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION]);
     udp_receive(0);
 }
 

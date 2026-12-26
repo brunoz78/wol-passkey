@@ -9,6 +9,7 @@ auth/*.tmp
 
 # Cache des Update-Hinweises (auth/update-check.php)
 auth/update-check-data.php
+auth/php-check-data.php
 
 # Verlauf und Online-Stand der Geräte (auth/log.php, auth/status.php) samt Sperrdateien
 auth/log-data.php

@@ -101,7 +101,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     // schieben). Zeitpläne hängen am Eintrag und wandern mit.
                     $updated = [];
                     foreach ($devices as $key => $dev) {
-                        if ($key === $old) {
+                        // PHP macht aus einem Namen wie "123" einen Zahlenschlüssel.
+                        if ((string)$key === $old) {
                             $dev['mac'] = $mac;
                             $dev['ip'] = $ip;
                             $updated[$name] = $dev;
@@ -133,12 +134,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             // Menge an Namen enthalten wie aktuell gespeichert (z.B. falls in einem
             // anderen Tab zwischenzeitlich ein Gerät gelöscht wurde) - sonst lieber
             // nichts speichern statt Geräte zu verlieren.
-            $posted = is_array($order) ? array_values($order) : [];
+            $posted = is_array($order) ? array_values(array_filter($order, 'is_string')) : [];
             $ok = devices_update(function ($devices) use ($posted, &$outcome) {
-                $current = array_keys($devices);
-                sort($current);
+                // Als Text vergleichen: Namen wie "123" sind hier Zahlenschlüssel.
+                $current = array_map('strval', array_keys($devices));
+                sort($current, SORT_STRING);
                 $postedSorted = $posted;
-                sort($postedSorted);
+                sort($postedSorted, SORT_STRING);
                 if ($posted === [] || $current !== $postedSorted) {
                     $outcome = 'mismatch';
                     return null;

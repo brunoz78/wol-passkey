@@ -18,10 +18,12 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !csrf_check($_POST['csrf_token'] ??
     exit;
 }
 
+wol_php_check_now();
 $result = wol_update_check_now();
 if ($result === null) {
     echo json_encode(['ok' => false]);
     exit;
 }
 
-echo json_encode(['ok' => true] + $result);
+// 'php': Es liegt ein Hinweis zu PHP vor - die Seite lädt dann neu und zeigt ihn.
+echo json_encode(['ok' => true, 'php' => wol_php_hint() !== null] + $result);

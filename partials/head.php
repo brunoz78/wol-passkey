@@ -146,6 +146,7 @@ $titleSuffix = isset($page_title) && $page_title !== '' ? ' – ' . $page_title 
                   data-csrf="<?php echo htmlspecialchars(csrf_token(), ENT_QUOTES); ?>">
             <svg><use href="#i-spark"/></svg><span id="waUpdateCheckLabel"><?php te('nav.check_update'); ?></span>
           </button>
+          <p class="nav-php">PHP <?php echo htmlspecialchars(wol_php_version()); ?></p>
         </nav>
       <?php else: ?>
         <?php /* Login/Setup haben kein Menü - hier ein kompakter Sprachumschalter als Ausklapp-Button. */ ?>
@@ -182,5 +183,19 @@ $titleSuffix = isset($page_title) && $page_title !== '' ? ' – ' . $page_title 
             <svg><use href="#i-spark"/></svg><?php te('update.available', $wolUpdate['latest']); ?>
           </a>
         </p>
+      <?php endif; ?>
+      <?php $wolPhp = wol_php_hint(); if ($wolPhp !== null): ?>
+        <details class="php-hint">
+          <summary><?php $wolPhp['type'] === 'end'
+              ? te('php.end', wol_php_branch())
+              : te('php.outdated', wol_php_version(), $wolPhp['latest']); ?></summary>
+          <p><?php te('php.howto'); ?></p>
+          <p><?php te('php.backport'); ?></p>
+          <form method="post" action="php-hint.php">
+            <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars(csrf_token(), ENT_QUOTES); ?>" />
+            <input type="hidden" name="hint" value="<?php echo htmlspecialchars($wolPhp['id'], ENT_QUOTES); ?>" />
+            <button type="submit"><?php te('php.hide'); ?></button>
+          </form>
+        </details>
       <?php endif; ?>
     <?php endif; ?>
