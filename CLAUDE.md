@@ -22,12 +22,19 @@ php -l <datei.php>
 # Nach jeder Änderung an lang/ ausführen:
 php tools/check-lang.php
 
+# Tests ausführen (alle bzw. nur passende). Läuft in einer temporären Kopie, fasst
+# config.php und auth/*-data.php nicht an. Vor jedem Release muss alles ok sein.
+php tests/run.php
+php tests/run.php login
+
 # Release-ZIP bauen -> dist/wol-passkey-<version>.zip
 build-release.cmd 1.2.3            # Windows-Starter
 php -d extension=zip tools/build-release.php 1.2.3
 ```
 
 Neue Dateien, die nur der Entwicklung dienen, müssen in `tools/build-release.php` in die Ausschlusslisten (`$excludes` / `$excludeDirs` / `$excludeGlobs`) eingetragen werden, sonst landen sie im Installations-ZIP.
+
+**Tests:** `tests/run.php` ohne Composer/PHPUnit; die Fälle liegen in `tests/cases/`, Hilfsmittel (Testserver, Browser-Ersatz, Datendateien) in `tests/lib.php`. Auch PHP-Warnungen und Deprecations lassen einen Test scheitern. Bekannte, noch offene Fehler mit `known_bug()` statt `test()` festhalten. GitHub Actions (`.github/workflows/tests.yml`) führt dasselbe bei jedem Push unter PHP 8.0 bis 8.5 aus. Bei neuem Verhalten oder behobenen Fehlern einen Test ergänzen.
 
 ## Architektur
 

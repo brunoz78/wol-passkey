@@ -48,7 +48,7 @@ $excludes = [
     'auth/log-data.php',          // Verlauf
     'auth/status-data.php',       // Online-/Offline-Stand der Geräte
 ];
-$excludeDirs   = ['.git', '.claude', 'docs', 'dist', 'tools', 'proxmox']; // ganze Ordner
+$excludeDirs   = ['.git', '.claude', 'docs', 'dist', 'tools', 'proxmox', 'tests', '.github']; // ganze Ordner
 $excludeGlobs  = ['auth/*.tmp', 'auth/*.lock', '*.cmd'];       // Muster
 
 function is_excluded(string $rel, array $excludes, array $excludeDirs, array $excludeGlobs): bool {
