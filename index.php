@@ -2,6 +2,7 @@
 require_once __DIR__ . '/auth/session.php';
 require_once __DIR__ . '/auth/devices.php';
 require_once __DIR__ . '/auth/log.php';
+require_once __DIR__ . '/auth/status.php';
 require_login();
 
 /*
@@ -47,6 +48,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } else {
             $ok = WakeOnLan($networkbroadcast, $devices[$wakeName]['mac'], $port, $wakeIp);
             wol_log($ok ? 'wake' : 'wake_failed', ['device' => $wakeName, 'ip' => wol_client_ip()]);
+            if ($ok && $wakeIp !== '') {
+                status_wake_started($wakeName);
+            }
             if ($ok) {
                 $flash['label'] = $wakeName;
                 $flash['wait'] = $wakeIp !== '' ? $wakeName : null;

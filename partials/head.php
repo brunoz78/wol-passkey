@@ -17,6 +17,12 @@ $titleSuffix = isset($page_title) && $page_title !== '' ? ' – ' . $page_title 
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <link rel="stylesheet" href="<?php echo asset('smartphone.css'); ?>" />
   <title><?php echo htmlspecialchars($sitename . $titleSuffix); ?></title>
+  <?php /* Installierbar als App. use-credentials, damit ein Passwortschutz im Proxy die Datei nicht aussperrt. */ ?>
+  <link rel="manifest" href="manifest.php" crossorigin="use-credentials" />
+  <link rel="icon" type="image/png" sizes="192x192" href="<?php echo asset('assets/icons/icon-192.png'); ?>" />
+  <link rel="apple-touch-icon" href="<?php echo asset('assets/icons/apple-touch-icon.png'); ?>" />
+  <meta name="apple-mobile-web-app-title" content="<?php echo htmlspecialchars($sitename, ENT_QUOTES); ?>" />
+  <meta name="theme-color" content="#f8fafc" />
   <script>
     /* Theme vor dem Rendern setzen, damit es nicht kurz aufblitzt. */
     (function () {

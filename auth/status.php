@@ -17,24 +17,33 @@ define('WOL_STATUS_FILE', __DIR__ . '/status-data.php');
 define('WOL_STATUS_EXACT_GAP', 180);
 // So lange nach ihrem letzten Lauf gilt die Hintergrundprüfung als aktiv.
 define('WOL_STATUS_BG_MAX_AGE', 600);
+// So lange hat ein Gerät nach dem Aufwecken Zeit, erreichbar zu werden.
+define('WOL_STATUS_WAKE_WAIT', 600);
 
 /*
   Hält eine Beobachtung fest und liefert den Stand des Geräts:
   ['online' => bool, 'since' => Zeitstempel, 'exact' => bool, 'checked' => Zeitstempel].
   Ein Wechsel landet im Verlauf, die allererste Beobachtung nicht - da fehlt
   das Vorher.
+
+  Wartet das Gerät gerade auf den Erfolg eines Weckversuchs
+  (status_wake_started), steht statt "ist online" im Verlauf, dass das
+  Aufwecken gewirkt hat - oder nach Ablauf der Frist, dass es ausblieb.
 */
 function status_record($name, $online) {
     $now = time();
     $state = ['online' => $online, 'since' => $now, 'exact' => false, 'checked' => $now];
     $changed = false;
+    $wake = null; // [Eintragstyp, Weckversuch], sobald dessen Ausgang feststeht
 
-    wol_datafile_update(WOL_STATUS_FILE, function ($data) use ($name, $online, $now, &$state, &$changed) {
+    wol_datafile_update(WOL_STATUS_FILE, function ($data) use ($name, $online, $now, &$state, &$changed, &$wake) {
         $prev = $data['devices'][$name] ?? null;
+        $pending = $data['wakes'][$name] ?? null;
+        $waited = is_array($pending) ? $now - (int)$pending['t'] : 0;
         if (is_array($prev) && (bool)$prev['online'] === $online) {
             $state = $prev;
             // Unverändert und eben erst geprüft: nicht bei jedem Seitenaufruf schreiben.
-            if ($now - (int)$prev['checked'] < 60) {
+            if ($pending === null && $now - (int)$prev['checked'] < 60) {
                 return null;
             }
             $state['checked'] = $now;
@@ -42,20 +51,57 @@ function status_record($name, $online) {
             $state['exact'] = $now - (int)$prev['checked'] <= WOL_STATUS_EXACT_GAP;
             $changed = true;
         }
+        if (is_array($pending)) {
+            if ($online) {
+                // Nur wenn es vorher nachweislich aus war - sonst hat das
+                // Aufwecken womöglich nichts bewirkt.
+                $wasOff = is_array($prev) && !$prev['online'];
+                if ($wasOff && $waited <= WOL_STATUS_WAKE_WAIT) {
+                    $wake = ['wake_ok', $pending];
+                }
+                unset($data['wakes'][$name]);
+            } elseif ($waited > WOL_STATUS_WAKE_WAIT) {
+                // Wurde lange nicht geprüft, ist der Ausgang unbekannt: Das
+                // Gerät könnte gelaufen und schon wieder aus sein.
+                if ($waited <= 2 * WOL_STATUS_WAKE_WAIT) {
+                    $wake = ['wake_timeout', $pending];
+                }
+                unset($data['wakes'][$name]);
+            }
+        }
         $data['devices'][$name] = $state;
         return $data;
     });
 
-    if ($changed) {
+    if ($wake !== null) {
+        wol_log($wake[0], [
+            'device'   => $name,
+            'schedule' => (string)($wake[1]['schedule'] ?? ''),
+            'minutes'  => max(1, (int)round(($now - (int)$wake[1]['t']) / 60)),
+        ]);
+    }
+    if ($changed && ($wake[0] ?? '') !== 'wake_ok') {
         wol_log($online ? 'online' : 'offline', ['device' => $name, 'approx' => !$state['exact']]);
     }
     return $state;
+}
+
+/*
+  Merkt sich einen Weckversuch, damit status_record() dessen Ausgang im
+  Verlauf festhält. Nur sinnvoll für Geräte mit hinterlegter IP.
+*/
+function status_wake_started($name, $schedule = '') {
+    return wol_datafile_update(WOL_STATUS_FILE, function ($data) use ($name, $schedule) {
+        $data['wakes'][$name] = ['t' => time(), 'schedule' => $schedule];
+        return $data;
+    });
 }
 
 /* Abschluss eines Laufs der Hintergrundprüfung; räumt gelöschte Geräte ab. */
 function status_finish_run(array $names) {
     return wol_datafile_update(WOL_STATUS_FILE, function ($data) use ($names) {
         $data['devices'] = array_intersect_key($data['devices'] ?? [], array_flip($names));
+        $data['wakes'] = array_intersect_key($data['wakes'] ?? [], array_flip($names));
         $data['last_run'] = time();
         return $data;
     });
@@ -69,7 +115,7 @@ function status_finish_run(array $names) {
 */
 function status_rename($old, $new) {
     return wol_datafile_update(WOL_STATUS_FILE, function ($data) use ($old, $new) {
-        if (!isset($data['devices'][$old]) && !isset($data['fired'][$old])) {
+        if (!isset($data['devices'][$old]) && !isset($data['fired'][$old]) && !isset($data['wakes'][$old])) {
             return null;
         }
         if (isset($data['devices'][$old])) {
@@ -80,16 +126,20 @@ function status_rename($old, $new) {
             $data['fired'][$new] = $data['fired'][$old];
             unset($data['fired'][$old]);
         }
+        if (isset($data['wakes'][$old])) {
+            $data['wakes'][$new] = $data['wakes'][$old];
+            unset($data['wakes'][$old]);
+        }
         return $data;
     });
 }
 
 function status_forget($name) {
     return wol_datafile_update(WOL_STATUS_FILE, function ($data) use ($name) {
-        if (!isset($data['devices'][$name])) {
+        if (!isset($data['devices'][$name]) && !isset($data['wakes'][$name])) {
             return null;
         }
-        unset($data['devices'][$name]);
+        unset($data['devices'][$name], $data['wakes'][$name]);
         return $data;
     });
 }

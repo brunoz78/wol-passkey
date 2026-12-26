@@ -36,12 +36,15 @@ Three switchable themes (**Light** is the default):
   to add (see [Adding a language](#adding-a-language))
 - 📱 **Optimised for phones**: large buttons, tappable device tiles, navigation in a
   hamburger menu
+- 🏠 **Installable as an app**: choose “Add to Home Screen” (iPhone) or “Install app”
+  (Android) in the browser – own icon, full screen (requires HTTPS)
 - ⚙️ **Device management in the browser**: add, edit and remove target devices
   (name, MAC, IP) without editing files
 - ⏰ **Scheduled wake-ups**: set a time and weekdays per device, e.g. Mon–Fri
   at 07:30. Nothing happens if the device is already running
   (requires the [background check](#background-check))
-- 📜 **History**: who woke which device when, sign-ins and failed attempts,
+- 📜 **History**: who woke which device when and whether it actually came online
+  (if an IP is stored), sign-ins and failed attempts,
   online/offline changes and changes to devices and passkeys
 - ⏱️ **Uptime display**: every device tile shows how long the device has been
   running or off (precise once the [background check](#background-check) is set up)

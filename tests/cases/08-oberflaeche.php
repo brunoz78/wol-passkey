@@ -35,3 +35,18 @@ test('Verlauf leeren braucht den Token', function () {
     $b->post('log.php', ['action' => 'clear']);
     same(['log_cleared'], log_types(), 'Verlauf nicht geleert');
 });
+
+test('Seite ist als App installierbar', function () {
+    write_config(TEST_SETUP_KEY, "\$sitename = 'Büro \"<Test>\"';\n");
+    $b = new Browser();
+    check(strpos($b->get('login.php')->body, '<link rel="manifest" href="manifest.php"') !== false, 'Verweis auf das Manifest fehlt');
+    $r = (new Browser())->get('manifest.php');
+    same([200, null], [$r->status, $r->header('Set-Cookie')], 'Manifest muss ohne Anmeldung und ohne Sitzung laden');
+    check(strpos($r->header('Content-Type'), 'application/manifest+json') === 0, 'Falscher Dateityp');
+    $m = $r->json();
+    same(['Büro "<Test>"', 'index.php', './', 'standalone'], [$m['name'], $m['start_url'], $m['scope'], $m['display']], 'Inhalt');
+    foreach ($m['icons'] as $icon) {
+        [$w, $h] = getimagesize(APP . '/' . $icon['src']);
+        same($icon['sizes'], "{$w}x{$h}", $icon['src']);
+    }
+});

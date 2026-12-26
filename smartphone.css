@@ -8,6 +8,7 @@
 :root, [data-theme="daylight"] {
   --font: -apple-system, "Segoe UI", Roboto, system-ui, sans-serif;
   --page-bg: linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+  --bar: #f8fafc; /* Statusleiste des Handys, siehe assets/theme.js */
   --text: #0f172a;
   --muted: #64748b;
   --brand: #0f172a;
@@ -64,6 +65,7 @@
 /* ---------- Midnight (dunkel) ---------- */
 [data-theme="midnight"] {
   --page-bg: radial-gradient(120% 90% at 50% 0%, #1e293b 0%, #0f172a 55%, #0b1120 100%);
+  --bar: #1e293b;
   --text: #e2e8f0;
   --muted: #94a3b8;
   --brand: #f1f5f9;
@@ -120,6 +122,7 @@
 /* ---------- Vivid (bunt) ---------- */
 [data-theme="vivid"] {
   --page-bg: linear-gradient(160deg, #7c3aed 0%, #a21caf 55%, #db2777 100%);
+  --bar: #7c3aed;
   --text: #ffffff;
   --muted: rgba(255,255,255,.85);
   --brand: #ffffff;
@@ -188,7 +191,8 @@ body {
 .app {
   max-width: 420px;
   margin: 0 auto;
-  padding: 20px 20px 40px;
+  /* Als App im Vollbild: Kerbe und Gestenleiste des Handys freihalten. */
+  padding: calc(20px + env(safe-area-inset-top)) 20px calc(40px + env(safe-area-inset-bottom));
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -210,7 +214,8 @@ body {
 .nav-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 40; }
 .nav-menu {
   position: fixed; top: 0; left: 0; z-index: 50; height: 100%;
-  width: 260px; max-width: 82vw; box-sizing: border-box; padding: 14px 12px;
+  width: 260px; max-width: 82vw; box-sizing: border-box; overflow-y: auto;
+  padding: calc(14px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom));
   background: var(--menu-bg); border-right: 1px solid var(--card-border);
   box-shadow: 8px 0 30px rgba(0,0,0,.25);
   transform: translateX(-105%); transition: transform .22s ease;

@@ -41,7 +41,8 @@ test('Release-ZIP enthält keine persönlichen oder reinen Entwicklungsdateien',
     $forbidden = '~^wol-passkey/(config\.php$|auth/(data|[a-z-]+-data)\.php|(\.git|\.github|\.claude|dist|docs|proxmox|tests|tools)/|.*\.(lock|tmp|cmd)$)~';
     same([], array_values(preg_grep($forbidden, $names)), 'Verbotene Dateien im ZIP');
     foreach (['index.php', 'login.php', 'cron.php', 'config.sample.php', 'auth/.htaccess', 'auth/config.php',
-        'lang/de.php', 'partials/head.php', 'lib/webauthn/src/WebAuthn.php', 'assets/webauthn-client.js', 'smartphone.css'] as $file) {
+        'lang/de.php', 'partials/head.php', 'lib/webauthn/src/WebAuthn.php', 'assets/webauthn-client.js', 'smartphone.css',
+        'manifest.php', 'assets/icons/icon-192.png', 'assets/icons/apple-touch-icon.png'] as $file) {
         check(in_array("wol-passkey/$file", $names, true), "$file fehlt im ZIP");
     }
 });

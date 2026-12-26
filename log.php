@@ -55,6 +55,8 @@ function log_view(array $e) {
                 ? [t('log.wake_schedule', $dev, $plan), 'i-clock', 'ok']
                 : [t('log.wake', $dev), 'i-pw', 'ok'];
         case 'wake_failed':     return [t('log.wake_failed', $dev), 'i-pw', 'bad'];
+        case 'wake_ok':         return [t('log.wake_ok', $dev), $plan !== '' ? 'i-clock' : 'i-pw', 'ok'];
+        case 'wake_timeout':    return [t('log.wake_timeout', $dev), $plan !== '' ? 'i-clock' : 'i-pw', 'bad'];
         case 'schedule_added':   return [t('log.schedule_added', $plan, $dev), 'i-clock', ''];
         case 'schedule_changed':  return [t('log.schedule_changed', $dev, $plan), 'i-clock', ''];
         case 'schedule_removed': return [t('log.schedule_removed', $plan, $dev), 'i-clock', ''];
@@ -83,6 +85,12 @@ function log_view(array $e) {
 function log_detail(array $e) {
     $p = is_array($e['p'] ?? null) ? $e['p'] : [];
     $parts = [];
+    if (in_array($e['type'] ?? '', ['wake_ok', 'wake_timeout'], true)) {
+        $parts[] = t($e['type'] === 'wake_ok' ? 'log.wake_after' : 'log.wake_waited', (int)($p['minutes'] ?? 0));
+        if ((string)($p['schedule'] ?? '') !== '') {
+            $parts[] = t('log.wake_plan', (string)$p['schedule']);
+        }
+    }
     if (!empty($p['approx'])) {
         $parts[] = t('log.approx');
     }

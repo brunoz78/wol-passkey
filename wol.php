@@ -68,23 +68,3 @@ function WakeOnLan($addr, $mac, $socket_number, $device_ip = '') {
 	socket_close($s);
 	return $sent > 0;
 }
- 
-function PopulateMACList($maclist) {
-
-	// Takes an array in the format "key" => "mac"
-	// Cycles through the array
-	// Checks if MAC contains only valid caracters ( Aa-Ff 0-9 . : - )
-	// If valid, removes any ". : -" it finds
-	// Creates a <option> tag with XX:XX:XX:XX:XX:XX format
-	
-	foreach ($maclist as $host => $mac) 
-		if (!preg_match('/[^A-Fa-f0-9\.-:]/',$mac)) {
-			$mac=preg_replace('/[^A-Fa-f0-9]/', "",$mac);
-			$mac=join(":",str_split($mac,2));
-			if (strlen($mac) == 17) {
-				echo "<option value=\"".$mac."\">".$host."</option>\n";
-			}
-		}
-}
-
-?>

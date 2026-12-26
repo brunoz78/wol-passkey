@@ -4,7 +4,7 @@ Alle nennenswerten Änderungen an diesem Projekt.
 Das Format orientiert sich an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 die Versionsnummern an [Semantic Versioning](https://semver.org/lang/de/).
 
-## [Unveröffentlicht]
+## [1.8.0] – 2026-12-26
 
 ### Neu
 - **Hinweis auf veraltetes PHP.** Die App fragt einmal täglich bei php.net
@@ -13,11 +13,22 @@ die Versionsnummern an [Semantic Versioning](https://semver.org/lang/de/).
   keine neue Version der App mehr. Der Hinweis lässt sich ausblenden und
   meldet sich beim nächsten Sicherheitsupdate wieder.
 - Die laufende PHP-Version steht unten im Menü.
+- **Als App installierbar.** Über "Zum Home-Bildschirm" (iPhone) bzw. "App
+  installieren" (Android) bekommt die Seite ein eigenes Icon und öffnet sich
+  im Vollbild.
+- **Der Verlauf zeigt, ob das Aufwecken gewirkt hat** - auch bei Zeitplänen.
+  Ist das Gerät nach 10 Minuten nicht erreichbar, steht das ebenfalls dort.
+  Braucht eine hinterlegte IP und die Hintergrundprüfung.
 
 ### Behoben
 - Geräte, deren Name nur aus Ziffern besteht (z. B. "123"), liessen sich
   nicht bearbeiten und nicht verschieben. Beim Bearbeiten erschien trotzdem
   eine Erfolgsmeldung.
+- Auf kleinen Bildschirmen lässt sich das Menü scrollen, falls es nicht ganz
+  hineinpasst.
+
+### Entfernt
+- Ungenutzte Funktion `PopulateMACList()` in `wol.php`.
 
 ## [1.7.5] – 2026-12-18
 

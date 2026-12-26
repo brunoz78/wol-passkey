@@ -36,12 +36,15 @@ Drei umschaltbare Designs (Standard ist **Hell**):
   Weitere Sprachen sind leicht ergänzbar (siehe [Sprache hinzufügen](#eine-sprache-hinzufügen))
 - 📱 **Für Smartphones optimiert**: grosse Buttons, antippbare Gerätekacheln,
   Navigation im Hamburger-Menü
+- 🏠 **Als App installierbar**: im Browser „Zum Home-Bildschirm“ (iPhone) bzw. „App
+  installieren“ (Android) wählen – eigenes Icon, Vollbild (braucht HTTPS)
 - ⚙️ **Geräteverwaltung im Browser**: Zielgeräte (Name, MAC, IP) hinzufügen, nachträglich
   ändern und entfernen, ohne Dateien zu editieren
 - ⏰ **Zeitgesteuertes Aufwecken**: pro Gerät Uhrzeit und Wochentage festlegen,
   z.B. Mo–Fr um 07:30. Läuft das Gerät schon, passiert nichts
   (braucht die [Hintergrundprüfung](#hintergrundprüfung))
-- 📜 **Verlauf**: wer wann welches Gerät aufgeweckt hat, Anmeldungen und
+- 📜 **Verlauf**: wer wann welches Gerät aufgeweckt hat und ob es danach wirklich
+  erreichbar war (mit hinterlegter IP), Anmeldungen und
   Fehlversuche, Online-/Offline-Wechsel sowie Änderungen an Geräten und Passkeys
 - ⏱️ **Laufzeit-Anzeige**: jede Gerätekachel zeigt, seit wann das Gerät läuft
   oder aus ist (genau mit eingerichteter [Hintergrundprüfung](#hintergrundprüfung))

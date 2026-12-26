@@ -13,6 +13,10 @@
     for (var i = 0; i < btns.length; i++) {
       btns[i].classList.toggle('active', btns[i].getAttribute('data-theme-btn') === theme);
     }
+    // Statusleiste des Handys passend zum Design einfärben.
+    var meta = document.querySelector('meta[name="theme-color"]');
+    var bar = getComputedStyle(document.documentElement).getPropertyValue('--bar').trim();
+    if (meta && bar) meta.setAttribute('content', bar);
   }
 
   window.wolSetTheme = function (theme) {

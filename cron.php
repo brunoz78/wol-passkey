@@ -44,6 +44,9 @@ foreach (schedule_due_devices($devices, schedule_now()) as $name => $time) {
     }
     $ok = WakeOnLan($networkbroadcast, $devices[$name]['mac'], $port, $devices[$name]['ip']);
     wol_log($ok ? 'wake' : 'wake_failed', ['device' => $name, 'schedule' => $time]);
+    if ($ok && $devices[$name]['ip'] !== '') {
+        status_wake_started($name, $time); // Ausgang prüft einer der nächsten Läufe
+    }
 }
 
 if (!status_finish_run(array_map('strval', array_keys($devices)))) {
